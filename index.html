@@ -3,342 +3,116 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2027 專屬能量金句抽籤機 | 日系手帳版</title>
+<title>2027 專屬能量金句抽籤機</title>
 <style>
-:root {
-  --bg-paper: #F7F3EB;
-  --grid-line: #EAE1D0;
-  --card-bg: #FFFDF9;
-  --khaki-light: #EFE6D5;
-  --khaki-main: #D2C1A5;
-  --khaki-dark: #9E886B;
-  --brown-text: #594A3C;
-  --brown-muted: #8C7A68;
-  --tape-color: rgba(210, 193, 165, 0.65);
-  --accent-warm: #C88A65;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
-  background-color: var(--bg-paper);
-  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-                    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 24px 24px;
-  color: var(--brown-text);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 28px 16px 40px;
-}
-.container {
-  width: 100%;
-  max-width: 520px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.header {
-  text-align: center;
-  margin-bottom: 22px;
-  position: relative;
-  background: var(--card-bg);
-  padding: 16px 28px;
-  border: 1.5px solid var(--khaki-main);
-  border-radius: 12px;
-  box-shadow: 3px 4px 0px var(--khaki-light);
-}
-.header::before {
-  content: "";
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-2deg);
-  width: 84px;
-  height: 20px;
-  background-color: var(--tape-color);
-  border-left: 2px dashed rgba(255,255,255,0.6);
-  border-right: 2px dashed rgba(255,255,255,0.6);
-}
-.year-badge {
-  display: inline-block;
-  font-size: 12px;
-  letter-spacing: 2px;
-  color: var(--khaki-dark);
-  background: var(--khaki-light);
-  padding: 3px 10px;
-  border-radius: 20px;
-  margin-bottom: 6px;
-  font-weight: bold;
-}
-h1 {
-  font-size: 22px;
-  letter-spacing: 1.5px;
-  color: var(--brown-text);
-}
-.categories {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 24px;
-}
-.cat-btn {
-  background-color: var(--card-bg);
-  color: var(--brown-muted);
-  border: 1.5px solid var(--khaki-main);
-  border-radius: 20px;
-  padding: 7px 14px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 1px 2px 0px var(--khaki-light);
-}
-.cat-btn:hover {
-  background-color: var(--khaki-light);
-  color: var(--brown-text);
-}
-.cat-btn.active {
-  background-color: var(--khaki-dark);
-  color: #FFFDF9;
-  border-color: var(--khaki-dark);
-  box-shadow: 0 2px 6px rgba(158, 136, 107, 0.35);
-}
-.card-wrapper {
-  width: 100%;
-  perspective: 1000px;
-  margin-bottom: 24px;
-}
-.fortune-card {
-  position: relative;
-  background-color: var(--card-bg);
-  border: 2px solid var(--khaki-main);
-  border-radius: 16px;
-  padding: 34px 26px 28px;
-  box-shadow: 6px 8px 0px var(--khaki-light);
-  text-align: center;
-  min-height: 270px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  transition: transform 0.2s ease;
-}
-.washi-tape {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%) rotate(1.5deg);
-  width: 110px;
-  height: 24px;
-  background-color: rgba(200, 138, 101, 0.45);
-  backdrop-filter: blur(1px);
-  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-}
-.card-inner-border {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  right: 8px;
-  bottom: 8px;
-  border: 1px dashed var(--khaki-main);
-  border-radius: 11px;
-  pointer-events: none;
-}
-.card-tag {
-  font-size: 13px;
-  font-weight: bold;
-  color: var(--accent-warm);
-  background: #FBF4EE;
-  border: 1px solid #EBD5C5;
-  padding: 4px 12px;
-  border-radius: 6px;
-  margin-bottom: 18px;
-  letter-spacing: 1px;
-}
-.quote-text {
-  font-size: 20px;
-  line-height: 1.65;
-  font-weight: 700;
-  color: var(--brown-text);
-  margin-bottom: 20px;
-  letter-spacing: 0.5px;
-}
-.tip-box {
-  width: 100%;
-  background-color: var(--bg-paper);
-  border-left: 3.5px solid var(--khaki-dark);
-  padding: 12px 14px;
-  border-radius: 0 8px 8px 0;
-  text-align: left;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--brown-muted);
-}
-.tip-label {
-  font-weight: bold;
-  color: var(--khaki-dark);
-  display: block;
-  margin-bottom: 2px;
-  font-size: 13px;
-}
-@keyframes cardBounce {
-  0% { transform: scale(0.92) translateY(8px); opacity: 0.7; }
-  45% { transform: scale(1.03) translateY(-6px); opacity: 1; }
-  75% { transform: scale(0.99) translateY(2px); }
-  100% { transform: scale(1) translateY(0); }
-}
-.animate-bounce {
-  animation: cardBounce 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.actions {
-  display: flex;
-  gap: 12px;
-  width: 100%;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-.btn-draw {
-  flex: 1;
-  min-width: 190px;
-  max-width: 240px;
-  background-color: var(--khaki-dark);
-  color: #FFFDF9;
-  border: none;
-  border-radius: 12px;
-  padding: 14px 20px;
-  font-size: 16px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  cursor: pointer;
-  box-shadow: 0 4px 0 #7C6950;
-  transition: all 0.15s ease;
-}
-.btn-draw:hover {
-  background-color: #8E785C;
-}
-.btn-draw:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #7C6950;
-}
-.btn-copy {
-  background-color: var(--card-bg);
-  color: var(--brown-text);
-  border: 1.5px solid var(--khaki-dark);
-  border-radius: 12px;
-  padding: 14px 18px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-.btn-copy:hover {
-  background-color: var(--khaki-light);
-}
-.toast {
-  position: fixed;
-  bottom: 24px;
-  background-color: var(--brown-text);
-  color: #FFFDF9;
-  padding: 10px 20px;
-  border-radius: 24px;
-  font-size: 14px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  transform: translateY(10px);
-  box-shadow: 0 4px 12px rgba(89, 74, 60, 0.25);
-}
-.toast.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-.footer-note {
-  margin-top: 28px;
-  font-size: 12px;
-  color: var(--brown-muted);
-  letter-spacing: 0.5px;
-}
+:root{--bg:#F7F3EB;--line:#EAE1D0;--card:#FFFDF9;--kl:#EFE6D5;--km:#D2C1A5;--kd:#9E886B;--txt:#594A3C;--mut:#8C7A68;--acc:#C88A65}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:24px 24px;color:var(--txt);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px}
+.box{width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center}
+.hd{text-align:center;margin-bottom:22px;position:relative;background:var(--card);padding:16px 28px;border:1.5px solid var(--km);border-radius:12px;box-shadow:3px 4px 0 var(--kl)}
+.hd::before{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-2deg);width:84px;height:20px;background:rgba(210,193,165,.65);border-left:2px dashed rgba(255,255,255,.6);border-right:2px dashed rgba(255,255,255,.6)}
+.yr{display:inline-block;font-size:12px;letter-spacing:2px;color:var(--kd);background:var(--kl);padding:3px 10px;border-radius:20px;margin-bottom:6px;font-weight:700}
+h1{font-size:22px;letter-spacing:1.5px}
+.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:24px}
+.cbtn{background:var(--card);color:var(--mut);border:1.5px solid var(--km);border-radius:20px;padding:7px 14px;font-size:14px;font-weight:600;cursor:pointer;transition:.2s;box-shadow:1px 2px 0 var(--kl)}
+.cbtn.active{background:var(--kd);color:#FFFDF9;border-color:var(--kd)}
+.wrap{width:100%;margin-bottom:24px}
+.card{position:relative;background:var(--card);border:2px solid var(--km);border-radius:16px;padding:34px 26px 28px;box-shadow:6px 8px 0 var(--kl);text-align:center;min-height:270px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.tape{position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(1.5deg);width:110px;height:24px;background:rgba(200,138,101,.45)}
+.bdr{position:absolute;top:8px;left:8px;right:8px;bottom:8px;border:1px dashed var(--km);border-radius:11px;pointer-events:none}
+.tag{font-size:13px;font-weight:700;color:var(--acc);background:#FBF4EE;border:1px solid #EBD5C5;padding:4px 12px;border-radius:6px;margin-bottom:18px}
+.qt{font-size:20px;line-height:1.65;font-weight:700;margin-bottom:20px}
+.tip{width:100%;background:var(--bg);border-left:3.5px solid var(--kd);padding:12px 14px;border-radius:0 8px 8px 0;text-align:left;font-size:14px;line-height:1.55;color:var(--mut)}
+.tlbl{font-weight:700;color:var(--kd);display:block;margin-bottom:2px;font-size:13px}
+@keyframes bnc{0%{transform:scale(.92) translateY(8px);opacity:.7}45%{transform:scale(1.03) translateY(-6px);opacity:1}100%{transform:scale(1) translateY(0)}}
+.anim{animation:bnc .45s ease}
+.act{display:flex;gap:12px;width:100%;justify-content:center;flex-wrap:wrap}
+.bdraw{flex:1;min-width:190px;max-width:240px;background:var(--kd);color:#FFFDF9;border:none;border-radius:12px;padding:14px 20px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #7C6950}
+.bdraw:active{transform:translateY(3px);box-shadow:0 1px 0 #7C6950}
+.bcopy{background:var(--card);color:var(--txt);border:1.5px solid var(--kd);border-radius:12px;padding:14px 18px;font-size:15px;font-weight:700;cursor:pointer}
+.toast{position:fixed;bottom:24px;background:var(--txt);color:#FFFDF9;padding:10px 20px;border-radius:24px;font-size:14px;opacity:0;pointer-events:none;transition:.3s}
+.toast.show{opacity:1}
+.ft{margin-top:28px;font-size:12px;color:var(--mut)}
 </style>
 </head>
 <body>
-<div class="container">
-  <header class="header">
-    <div class="year-badge">2027 NEW YEAR EDITION</div>
-    <h1>✦ 專屬能量金句抽籤機 ✦</h1>
-  </header>
-  <div class="categories" id="categoryContainer">
-    <button class="cat-btn active" data-cat="綜合驚喜">綜合驚喜</button>
-    <button class="cat-btn" data-cat="學業進步">學業進步</button>
-    <button class="cat-btn" data-cat="人際友誼">人際友誼</button>
-    <button class="cat-btn" data-cat="家庭溫暖">家庭溫暖</button>
-    <button class="cat-btn" data-cat="自我成長">自我成長</button>
-    <button class="cat-btn" data-cat="戀愛方向">戀愛方向</button>
+<div class="box">
+  <header class="hd"><div class="yr">2027 NEW YEAR EDITION</div><h1>✦ 專屬能量金句抽籤機 ✦</h1></header>
+  <div class="cats" id="cats">
+    <button class="cbtn active" data-c="綜合驚喜">綜合驚喜</button>
+    <button class="cbtn" data-c="學業進步">學業進步</button>
+    <button class="cbtn" data-c="人際友誼">人際友誼</button>
+    <button class="cbtn" data-c="家庭溫暖">家庭溫暖</button>
+    <button class="cbtn" data-c="自我成長">自我成長</button>
+    <button class="cbtn" data-c="戀愛方向">戀愛方向</button>
   </div>
-  <div class="card-wrapper">
-    <div class="fortune-card" id="fortuneCard">
-      <div class="washi-tape"></div>
-      <div class="card-inner-border"></div>
-      <div class="card-tag" id="cardCategory">2027 祈福籤</div>
-      <div class="quote-text" id="quoteText">點擊下方按鈕，抽取屬於你的 2027 第一道溫暖能量吧！</div>
-      <div class="tip-box">
-        <span class="tip-label">✎ 手帳小叮嚀</span>
-        <span id="tipText">新的一年，先選一個你最在意的方向，或直接抽一張綜合驚喜籤試試手氣！</span>
-      </div>
+  <div class="wrap">
+    <div class="card" id="card">
+      <div class="tape"></div><div class="bdr"></div>
+      <div class="tag" id="tag">2027 祈福籤</div>
+      <div class="qt" id="qt">點擊下方按鈕，抽取屬於你的 2027 第一道溫暖能量吧！</div>
+      <div class="tip"><span class="tlbl">✎ 手帳小叮嚀</span><span id="tip">先選一個在意的方向，或直接抽一張綜合驚喜籤試試手氣！</span></div>
     </div>
   </div>
-  <div class="actions">
-    <button class="btn-draw" id="drawBtn">抽取 2027 金句</button>
-    <button class="btn-copy" id="copyBtn">一鍵複製金句</button>
+  <div class="act">
+    <button class="bdraw" id="draw">抽取 2027 金句</button>
+    <button class="bcopy" id="copy">一鍵複製金句</button>
   </div>
-  <div class="footer-note">願 2027 年的每一頁日常，都寫滿溫柔與勇氣</div>
+  <div class="ft">願 2027 年的每一頁日常，都寫滿溫柔與勇氣</div>
 </div>
 <div class="toast" id="toast">已複製金句，快去分享吧！</div>
 <script>
-const quotesData = {
-  "綜合驚喜": [
-    { quote: "2027 年的你，不必急著成為大人，只要每天比昨天多喜歡自己一點點就夠了。", tip: "今天睡前，在心裡誇獎自己一件完成的小事吧。" },
-    { quote: "所有的好運，都藏在你默默努力、卻沒有放棄的那些普通日子裡。", tip: "把眼前的煩惱寫在紙上，劃掉你能控制以外的部分。" },
-    { quote: "願你在 2027 年，既有大步向前的勇氣，也有隨時停下來看雲的餘裕。", tip: "累的時候別硬撐，喝杯溫水、深呼吸三次再出發。" },
-    { quote: "你不需要發光到照亮全世界，只要做自己生活裡最溫暖的那盞小燈。", tip: "換一首輕快的歌單，為今天的日常加一點背景音樂。" },
-    { quote: "2027 是一本全新的空白手帳，第一頁不需要完美，只需要你勇敢下筆。", tip: "寫下三個今年最想體驗的小願望，不用設限！" }
+const db={
+  "綜合驚喜":[
+    {q:"2027 年的你，不必急著成為大人，只要每天比昨天多喜歡自己一點點就夠了。",t:"睡前在心裡誇獎自己一件完成的小事吧。"},
+    {q:"所有的好運，都藏在你默默努力、卻沒有放棄的那些普通日子裡。",t:"把眼前的煩惱寫在紙上，劃掉你能控制以外的部分。"},
+    {q:"願你在 2027 年，既有大步向前的勇氣，也有隨時停下來看雲的餘裕。",t:"累的時候別硬撐，喝杯溫水、深呼吸三次再出發。"},
+    {q:"2027 是一本全新的空白手帳，第一頁不需要完美，只需要你勇敢下筆。",t:"寫下三個今年最想體驗的小願望，不用設限！"}
   ],
-  "學業進步": [
-    { quote: "考卷上的分數只是暫時的座標，真正決定你去向的，是每次訂正後的成長。", tip: "把最常錯的一題寫在便利貼上，貼在書桌前每天看一眼。" },
-    { quote: "讀書像在黑夜裡洗衣服，雖然當下看不見成果，但天亮時你會看見潔白。", tip: "試著用番茄鐘專注 25 分鐘，不看手機，效率會翻倍喔。" },
-    { quote: "2027 年，願你的每一滴汗水都不被辜負，在考場上遇見最冷靜自信的自己。", tip: "今晚提早 20 分鐘上床睡覺，大腦需要充足睡眠來整理記憶。" },
-    { quote: "不懂的地方不是笨，而是你正站在「即將學會新知識」的門口。", tip: "明天鼓起勇氣去問老師或同學一個問題，你會發現沒那麼難。" },
-    { quote: "別拿別人的進度表來焦慮，按照自己的配速跑完這一年，你已經很棒了。", tip: "完成今天的讀書計畫後，給自己一個喜歡的小獎勵吧！" }
+  "學業進步":[
+    {q:"考卷上的分數只是暫時的座標，真正決定你去向的，是每次訂正後的成長。",t:"把最常錯的一題寫在便利貼上，貼在書桌前每天看一眼。"},
+    {q:"讀書像在黑夜裡洗衣服，雖然當下看不見成果，但天亮時你會看見潔白。",t:"試著用番茄鐘專注 25 分鐘，不看手機，效率會翻倍喔。"},
+    {q:"別拿別人的進度表來焦慮，按照自己的配速跑完這一年，你已經很棒了。",t:"完成今天的讀書計畫後，給自己一個喜歡的小獎勵吧！"}
   ],
-  "人際友誼": [
-    { quote: "真正合拍的朋友，不需要你刻意討好，你們自然會在同一個頻率上相遇。", tip: "傳個貼圖給最近很想念的朋友，簡單問候一句「最近好嗎」。" },
-    { quote: "2027 年，願你身邊總有能一起大笑的人，也有能安靜陪你發呆的夥伴。", tip: "聊天時多聽少滑手機，真誠的眼神交流最能拉近距離。" },
-    { quote: "善良要帶點鋒芒，學會說「不」不會讓你失去真朋友，反而會留下懂你的人。", tip: "遇到不想答應的請求時，練習微笑著溫和拒絕。" },
-    { quote: "有時候一個真誠的讚美，就能成為同學一整天最溫暖的支撐。", tip: "今天試著稱讚身邊一個人（例如髮型、筆記或笑容）。" },
-    { quote: "君子之交淡如水，舒服的關係是彼此獨立，卻又在需要時剛好都在。", tip: "給自己和朋友都留一點獨處的空間，感情會更長久。" }
+  "人際友誼":[
+    {q:"真正合拍的朋友，不需要你刻意討好，你們自然會在同一個頻率上相遇。",t:"傳個貼圖給最近很想念的朋友，簡單問候一句「最近好嗎」。"},
+    {q:"2027 年，願你身邊總有能一起大笑的人，也有能安靜陪你發呆的夥伴。",t:"聊天時多聽少滑手機，真誠的眼神交流最能拉近距離。"},
+    {q:"善良要帶點鋒芒，學會說「不」不會讓你失去真朋友，反而會留下懂你的人。",t:"遇到不想答應的請求時，練習微笑著溫和拒絕。"}
   ],
-  "家庭溫暖": [
-    { quote: "家不是講理的地方，而是累了隨時可以回去充電的避風港。", tip: "回家時主動跟家人說聲「我回來了」，或幫忙做一件小家事。" },
-    { quote: "有時候家人的碎念，只是他們笨拙表達「我很在乎你」的方式。", tip: "試著用更溫和的語氣回應家人的關心，氣氛會很不一樣。" },
-    { quote: "2027 年，願餐桌上的熱湯與燈光，永遠為你留一份安心與溫暖。", tip: "找個週末放下手機，好好陪家人吃一頓飯、聊聊天。" },
-    { quote: "我們都在練習成為更好的自己，家人也在學習如何陪伴長大的你。", tip: "寫一張小紙條或傳個訊息，感謝家人最近為你做的一件事。" }
+  "家庭溫暖":[
+    {q:"家不是講理的地方，而是累了隨時可以回去充電的避風港。",t:"回家時主動跟家人說聲「我回來了」，或幫忙做一件小家事。"},
+    {q:"有時候家人的碎念，只是他們笨拙表達「我很在乎你」的方式。",t:"試著用更溫和的語氣回應家人的關心，氣氛會很不一樣。"},
+    {q:"2027 年，願餐桌上的熱湯與燈光，永遠為你留一份安心與溫暖。",t:"找個週末放下手機，好好陪家人吃一頓飯、聊聊天。"}
   ],
-  "自我成長": [
-    { quote: "別害怕犯錯，每一次跌倒拍拍灰塵站起來，都是你升級的證明。", tip: "把最近的一次小失誤，當成寫進手帳裡的「經驗值紀錄」。" },
-    { quote: "自律不是為了折磨自己，而是為了讓你擁有更多選擇人生的自由。", tip: "從每天早起 10 分鐘或閱讀 5 頁書開始，建立微習慣。" },
-    { quote: "2027 年，把注意力從別人的眼光收回來，好好灌溉自己的小花園。", tip: "列出三項你最擅長或最喜歡做的事，這週花時間去實踐它。" },
-    { quote: "慢慢來比較快，穩穩走好腳下的每一步，時間會給你最好的答案。", tip: "每天花 5 分鐘靜坐或寫日記，整理思緒與情緒。" }
+  "自我成長":[
+    {q:"別害怕犯錯，每一次跌倒拍拍灰塵站起來，都是你升級的證明。",t:"把最近的一次小失誤，當成寫進手帳裡的「經驗值紀錄」。"},
+    {q:"自律不是為了折磨自己，而是為了讓你擁有更多選擇人生的自由。",t:"從每天早起 10 分鐘或閱讀 5 頁書開始，建立微習慣。"},
+    {q:"慢慢來比較快，穩穩走好腳下的每一步，時間會給你最好的答案。",t:"每天花 5 分鐘靜坐或寫日記，整理思緒與情緒。"}
   ],
-  "戀愛方向": [
-    { quote: "在遇見那個對的人之前，請先把自己照顧成一朵盛開且快樂的花。", tip: "把想對喜歡的人說的溫柔，先用來對待今天的自己。" },
-    { quote: "好的感情是兩個人一起變得更好，而不是在關係裡小心翼翼地委屈自己。", tip: "練習坦率表達自己的感受，不讓對方猜心。" },
-    { quote: "2027 年，願你的心動都有回應，所有的奔赴都充滿陽光與坦蕩。", tip: "保持真誠與自信，你認真的模樣本身就很有魅力。" },
-    { quote: "暗戀是一場一個人的盛大煙火，不管結果如何，勇敢喜歡過就很了不起。", tip: "找機會自然地開啟一個小話題，從當個好聊天的朋友開始。" }
+  "戀愛方向":[
+    {q:"在遇見那個對的人之前，請先把自己照顧成一朵盛開且快樂的花。",t:"把想對喜歡的人說的溫柔，先用來對待今天的自己。"},
+    {q:"好的感情是兩個人一起變得更好，而不是在關係裡小心翼翼地委屈自己。",t:"練習坦率表達自己的感受，不讓對方猜心。"},
+    {q:"2027 年，願你的心動都有回應，所有的奔赴都充滿陽光與坦蕩。",t:"保持真誠與自信，你認真的模樣本身就很有魅力。"}
   ]
 };
-let currentCategory = "綜合驚喜";
-let lastQuoteIndex = -1;
-const catBtns = document.querySelectorAll(".cat-btn");
-const fortuneCard = document.getElementById("fortuneCard");
-const cardCategory = document.getElementById("cardCategory");
+let cur="綜合驚喜",last=-1;
+const card=document.getElementById("card"),tag=document.getElementById("tag"),qt=document.getElementById("qt"),tip=document.getElementById("tip"),toast=document.getElementById("toast");
+document.querySelectorAll(".cbtn").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".cbtn").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");cur=b.dataset.c;last=-1;go();
+});
+function go(){
+  const arr=db[cur];let i;
+  do{i=Math.floor(Math.random()*arr.length)}while(arr.length>1&&i===last);
+  last=i;card.classList.remove("anim");void card.offsetWidth;card.classList.add("anim");
+  tag.textContent="2027 ‧ "+cur;qt.textContent=arr[i].q;tip.textContent=arr[i].t;
+}
+document.getElementById("draw").onclick=go;
+document.getElementById("copy").onclick=()=>{
+  navigator.clipboard.writeText(`【2027 專屬能量金句｜${cur}】\n「${qt.textContent}」\n✎ 手帳小叮嚀：${tip.textContent}`).then(()=>{
+    toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2200);
+  });
+};
+</script>
+</body>
+</html>
